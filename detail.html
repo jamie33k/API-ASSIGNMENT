@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <style>
+        .product-detail {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .product-image {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .product-info {
+            margin-top: 20px;
+        }
+        .price {
+            font-size: 1.5em;
+            color: #2c5aa0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="product-detail">
+        <a href="{% url 'product_list' %}">← Back to Products</a>
+
+        <h1>{{ product.name }}</h1>
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        {% endif %}
+
+        <div class="product-info">
+            <div class="price">${{ product.price }}</div>
+            <div><strong>Category:</strong> {{ product.category.name }}</div>
+            <div><strong>Added:</strong> {{ product.created_at|date:"F j, Y" }}</div>
+
+            {% if product.description %}
+                <div class="description">
+                    <h3>Description</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
